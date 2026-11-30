@@ -130,7 +130,7 @@ SKILL 的价值就在这里：**把这些反复做但没沉淀的流程，固化
 ```
 
 AI 给你生成的内容大概长这样（这是一个我跑出来的版本，给你做参考）：
-
+[SKILL docs-auto-sync](SKILL%20docs-auto-sync.md)
 
 ### 第五步：测试 SKILL 真的能被触发
 
