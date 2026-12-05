@@ -159,7 +159,7 @@ Claude Code 跑完这个提示词，我拿到这些关键信息。
 
 注意提示词第一句的措辞："我自己要写的核心是 Skill 吗？如果是，请告诉我……"。我特意没有把"核心是 Skill"写成肯定句，而是留出反问的空间。**带任务问还不够，带任务问 + 给 AI 留反问的余地，才是更高级的姿势**。AI 拿到一个肯定句会顺着你说，拿到一个疑问句才有空间纠正你的预设。
 
-事实证明这个余地留对了。Claude Code 跑完后给我一个反认知的纠正：**我以为我要写的核心是 Skill****，****实际上我要写的核心是 Tool**。
+事实证明这个余地留对了。Claude Code 跑完后给我一个反认知的纠正：**我以为我要写的核心是 Skill，实际上我要写的核心是 Tool**。
 
 Skill 不能定义新的 Tool，Skill 只是 Tool 的"使用说明书"。三者的分工长这样：
 
@@ -169,19 +169,19 @@ Skill 不能定义新的 Tool，Skill 只是 Tool 的"使用说明书"。三者�
 
 - Skill 目录下的 `scripts/*.py` 是普通辅助脚本，不是 Tool，Agent 通过 Terminal 工具调用它们。
 
-这个纠正改变了我对工程量的判断。**Skill 写一份 Markdown 几小时就够****，****真正的工作量在 Tool 的 Python 实现**。如果我一开始就按"写一个大的 Skill"去拆需求，最后会发现 Skill 里没法装下任何业务逻辑，绕一圈才回到 Tool 上。这种走回头路在工程上是可以避免的，前提是你要在问 AI 时留出反问的余地。
+这个纠正改变了我对工程量的判断。**Skill 写一份 Markdown 几小时就够，真正的工作量在 Tool 的 Python 实现**。如果我一开始就按"写一个大的 Skill"去拆需求，最后会发现 Skill 里没法装下任何业务逻辑，绕一圈才回到 Tool 上。这种走回头路在工程上是可以避免的，前提是你要在问 AI 时留出反问的余地。
 
 ## 跑完之后我对 Hermes 的认知
 
 三个提示词跑完，我对 Hermes 的认知大概是这样：
 
-- **它的定位：**自托管的 AI Agent 控制平面。LLM 调用、多通道接入、定时触发、跨会话记忆、Skill 扩展，这些通用能力它都给你解决了。**它的核心价值是把 Agent 工程里所有"重复的脏活"打包好，让你只关心你的业务逻辑。**
+- **它的定位：** 自托管的 AI Agent 控制平面。LLM 调用、多通道接入、定时触发、跨会话记忆、Skill 扩展，这些通用能力它都给你解决了。**它的核心价值是把 Agent 工程里所有"重复的脏活"打包好，让你只关心你的业务逻辑。**
 
-- **它能给我什么：**Cron 触发、Gateway 多通道（飞书原生支持）、Memory 跨会话状态、CLI 手动触发、Delegate 子 Agent 并发、AI Agent 的工具调用循环和重试退避，这六样我直接拿来用，不写一行代码。
+- **它能给我什么：** Cron 触发、Gateway 多通道（飞书原生支持）、Memory 跨会话状态、CLI 手动触发、Delegate 子 Agent 并发、AI Agent 的工具调用循环和重试退避，这六样我直接拿来用，不写一行代码。
 
-- **我要写什么：**几个 Tool（Python，注册到 `tools/`），包括起集群、注入故障、跑客户端、收日志、出报告这几个工具函数；一份 SKILL.md（Markdown，放在 `skills/chaos-testing/`），告诉 LLM 什么时候按什么顺序调这些 Tool；一份 Cron 配置定义两条定时任务；一份 Gateway 配置接入飞书。
+- **我要写什么：** 几个 Tool（Python，注册到 `tools/`），包括起集群、注入故障、跑客户端、收日志、出报告这几个工具函数；一份 SKILL.md（Markdown，放在 `skills/chaos-testing/`），告诉 LLM 什么时候按什么顺序调这些 Tool；一份 Cron 配置定义两条定时任务；一份 Gateway 配置接入飞书。
 
-- **工程量：**核心 600-800 行 Python，集中在 chaos_tool / cluster_tool / report_tool 三个工具上。Skill 是 Markdown，几小时就够；Cron 和 Gateway 是配置，纯参数。
+- **工程量：** 核心 600-800 行 Python，集中在 chaos_tool / cluster_tool / report_tool 三个工具上。Skill 是 Markdown，几小时就够；Cron 和 Gateway 是配置，纯参数。
 
 把这份认知画成一张边界图，左右一目了然。
 
