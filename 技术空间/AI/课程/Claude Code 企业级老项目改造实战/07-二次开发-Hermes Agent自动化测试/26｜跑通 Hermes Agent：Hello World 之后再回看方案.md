@@ -184,13 +184,13 @@ Agent 加载 Skill，按 Procedure 调 `get_current_time`，然后用 Skill 里�
 
 跑完 Hello World 之后再看 25 讲的方案文档，你会有一种"这件事我能干"的踏实感。不是因为方案变简单了，是因为你对工具的理解更进一步了。
 
-### 触发链路在我们的项目里怎么走
+### **触发链路在我们的项目里怎么走**
 
 把触发链路再走一遍，你会发现这条路在 Hello World 时已经走过了。
 
 - **Cron 触发：**`cron.yml` 写 P0/P1/P2 三档调度，每档触发的 prompt 是自然语言（比如 P0 是"按 P0 跑一轮 MQTT 基础场景")。Agent 收到 prompt 加载 robustmq-chaos-test Skill 后，按 Procedure 调 Tool。这套流程跟你刚才用 `hermes "用 hello-world skill 跟我打招呼"` 没本质区别，只是触发源从手动命令换成了 cron。
 
-- **手动触发：**第一期就 CLI，工程师在终端跑 `hermes "按 P1 跑一轮 mq9 故障场景"`。这条路你刚才已经走过一次了，Hello World 那段就是手动触发。25 讲拍过决策"第一期通道仅 CLI"，飞书等到第二期再做，先把核心闭环跑稳。
+- **手动触发：** 第一期就 CLI，工程师在终端跑 `hermes "按 P1 跑一轮 mq9 故障场景"`。这条路你刚才已经走过一次了，Hello World 那段就是手动触发。25 讲拍过决策"第一期通道仅 CLI"，飞书等到第二期再做，先把核心闭环跑稳。
 
 - **报告归档：**`report.py` 跑完用 Deploy Key 把 JSON + Markdown 双格式报告 git push 到 GitHub `test-reports` 仓库，Quality Dashboard 是静态页面，直接从 GitHub 仓库读取展示。这一步是我们要新写的，但 git push 是系统命令，不需要 Hermes 给特殊支持，只要在 Skill 的 allowlist 里加上 `git push` 即可。
 
