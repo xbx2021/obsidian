@@ -61,7 +61,7 @@ $ hermes
 
 Hermes 的扩展机制有两层：**Tool 是 Python 写的能力**，**Skill 是 Markdown 写的指令**。两层都得验证。所以 Hello World 也分两件事。
 
-动手之前先说清楚文件放哪。Hermes 默认从两个地方加载扩展：用户目录 `~/.hermes/tools/` 和 `~/.hermes/skills/`（装完 Hermes 自动创建，不存在就 `mkdir -p` 自己建一下）。我们写的所有 Tool 和 Skill 都放这里。Hermes 仓库源码里也有 `tools/` 和 `skills/` 目录，那是官方自带的工具和技能，**不要把自己的代码放那里：**一是会跟着 `hermes update` 被覆盖，二是污染源码目录将来很难清理。用户目录是用户的地盘，放自己的扩展。
+动手之前先说清楚文件放哪。Hermes 默认从两个地方加载扩展：用户目录 `~/.hermes/tools/` 和 `~/.hermes/skills/`（装完 Hermes 自动创建，不存在就 `mkdir -p` 自己建一下）。我们写的所有 Tool 和 Skill 都放这里。Hermes 仓库源码里也有 `tools/` 和 `skills/` 目录，那是官方自带的工具和技能，**不要把自己的代码放那里：** 一是会跟着 `hermes update` 被覆盖，二是污染源码目录将来很难清理。用户目录是用户的地盘，放自己的扩展。
 
 ### 一个最简 Tool:get_current_time
 
