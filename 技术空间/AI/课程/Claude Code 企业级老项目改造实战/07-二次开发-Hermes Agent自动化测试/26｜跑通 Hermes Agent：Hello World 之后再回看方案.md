@@ -196,7 +196,7 @@ Agent 加载 Skill，按 Procedure 调 `get_current_time`，然后用 Skill 里�
 
 整个项目里我们要做的全部新事情，都建立在 Hello World 验证过的两个机制上：**Tool 注册 + Skill 加载**。其余的 Cron、AI Agent 调用循环、command_allowlist 安全沙箱，Hermes 全部白嫖给我们。
 
-### 第一行代码该往哪里下
+### **第一行代码该往哪里下**
 
 回到 25 讲实施步骤的 Tool 依赖顺序：cluster → observability → run_client → inject_fault → push_report。
 
