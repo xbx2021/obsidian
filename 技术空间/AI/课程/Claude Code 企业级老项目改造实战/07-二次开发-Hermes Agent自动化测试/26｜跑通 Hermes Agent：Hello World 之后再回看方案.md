@@ -142,9 +142,9 @@ Agent 加载 Skill，按 Procedure 调 `get_current_time`，然后用 Skill 里�
 
 **Tool 没注册上：**`hermes` 启动后看不到 `get_current_time`，大概率是文件没被扫到。检查文件名拼写、检查文件是否真的在 `~/.hermes/tools/` 目录下、检查 Hermes 是否需要重启加载新 Tool。
 
-**Skill 没加载到：**Agent 收到指令后没按 Skill 里的 Procedure 走，而是自己临场发挥。检查目录结构是不是 `~/.hermes/skills/hello-world/SKILL.md`（不是 `~/.hermes/skills/hello-world.md`）、检查 frontmatter 的 `name` 字段是不是写对、检查 description 是否清晰到 Agent 知道何时加载。
+**Skill 没加载到：** Agent 收到指令后没按 Skill 里的 Procedure 走，而是自己临场发挥。检查目录结构是不是 `~/.hermes/skills/hello-world/SKILL.md`（不是 `~/.hermes/skills/hello-world.md`）、检查 frontmatter 的 `name` 字段是不是写对、检查 description 是否清晰到 Agent 知道何时加载。
 
-**Agent 调 Tool 但参数错了：**大概率是 Tool 的 `description` 写得不清楚，或者 `parameters` schema 里没把参数约束写明白。Tool 的 description 是给 LLM 看的，不是给人看的，写得越清楚 LLM 调得越准。
+**Agent 调 Tool 但参数错了：** 大概率是 Tool 的 `description` 写得不清楚，或者 `parameters` schema 里没把参数约束写明白。Tool 的 description 是给 LLM 看的，不是给人看的，写得越清楚 LLM 调得越准。
 
 这三个坑卡过一次，你对 Hermes 的理解就深一层。这种深度看文档读不出来，只能自己撞出来。这就是"先跑通再读文档"的价值：撞坑的过程会精准地告诉你下一步该读哪里。
 
